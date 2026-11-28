@@ -1,5 +1,33 @@
-const rawApiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8080/api/v1'
-const API_BASE_URL = rawApiUrl.endsWith('/api/v1') ? rawApiUrl : `${rawApiUrl.replace(/\/$/, '')}/api/v1`
+function resolveApiBaseUrl() {
+  if (typeof window !== 'undefined') {
+    // 1. Dynamic override from URL query parameter ?api=
+    try {
+      const params = new URLSearchParams(window.location.search)
+      const queryApi = params.get('api')
+      if (queryApi) {
+        const clean = queryApi.endsWith('/api/v1') ? queryApi : `${queryApi.replace(/\/$/, '')}/api/v1`
+        localStorage.setItem('archivalia-api-url', clean)
+        return clean
+      }
+    } catch (_) {}
+
+    // 2. Saved API URL in localStorage
+    try {
+      const saved = localStorage.getItem('archivalia-api-url')
+      if (saved) return saved
+    } catch (_) {}
+
+    // 3. If deployed on HTTPS (e.g. Render https://archivalia-elibrary.onrender.com)
+    if (window.location.protocol === 'https:' && !import.meta.env.VITE_API_URL) {
+      return 'https://carol-transmission-interfaces-avoiding.trycloudflare.com/api/v1'
+    }
+  }
+
+  const raw = import.meta.env.VITE_API_URL || 'http://localhost:8080/api/v1'
+  return raw.endsWith('/api/v1') ? raw : `${raw.replace(/\/$/, '')}/api/v1`
+}
+
+const API_BASE_URL = resolveApiBaseUrl()
 const TOKEN_KEY = 'archivalia-token'
 
 export function getAuthToken() {

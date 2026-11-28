@@ -19,7 +19,8 @@ public class CorsConfig {
             "http://localhost:*",
             "http://127.0.0.1:*",
             "https://*.onrender.com",
-            "https://*.loca.lt"
+            "https://*.loca.lt",
+            "https://*.trycloudflare.com"
         ));
         corsConfig.setMaxAge(3600L);
         corsConfig.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "HEAD", "PATCH"));

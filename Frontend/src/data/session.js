@@ -124,20 +124,7 @@ export async function sendRegistrationOtp(name, email, password, phone = '987654
     return { data: res.data }
   }
 
-  if (res.error && !res.details) {
-    return { error: res.error }
-  }
-
-  // Fallback for offline demo safety
-  return {
-    data: {
-      success: true,
-      message: 'Demo mode: Simulated verification code',
-      email: trimmedEmail,
-      expiresInSeconds: 300,
-      debugOtp: '123456',
-    },
-  }
+  return { error: res.error || 'Unable to connect to the authentication server. Please ensure the backend connection is active.' }
 }
 
 export async function verifyOtpAndLogin(email, otp) {
@@ -150,25 +137,7 @@ export async function verifyOtpAndLogin(email, otp) {
     return { session: saveSession(res.data.session) }
   }
 
-  if (res.error && !res.details) {
-    return { error: res.error }
-  }
-
-  // Fallback for offline demo
-  if (trimmedOtp === '123456') {
-    const extra = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || '[]')
-    const userSession = {
-      userId: `USR-${100 + extra.length + 1}`,
-      name: 'Verified Scholar',
-      email: trimmedEmail,
-      role: 'USER',
-    }
-    extra.push({ ...userSession, password: 'user123' })
-    localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(extra))
-    return { session: saveSession(userSession) }
-  }
-
-  return { error: res.error || 'Invalid verification code.' }
+  return { error: res.error || 'Verification failed. Please check the code and try again.' }
 }
 
 export async function resendVerificationOtp(email) {

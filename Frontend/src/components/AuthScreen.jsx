@@ -14,7 +14,6 @@ function AuthScreen({ mode, onModeChange, onClose, onSignIn, onRegister, onSendO
   const [otpDigits, setOtpDigits] = useState(['', '', '', '', '', ''])
   const [timeLeft, setTimeLeft] = useState(300) // 5 minutes
   const [resendCooldown, setResendCooldown] = useState(30) // 30s cooldown
-  const [debugOtpHint, setDebugOtpHint] = useState('')
 
   const digitRefs = useRef([])
   const isRegister = mode === 'register'
@@ -25,7 +24,6 @@ function AuthScreen({ mode, onModeChange, onClose, onSignIn, onRegister, onSendO
     setInfoMessage('')
     setOtpStep(false)
     setOtpDigits(['', '', '', '', '', ''])
-    setDebugOtpHint('')
   }, [mode])
 
   // Timer countdown for OTP expiry and resend cooldown
@@ -67,10 +65,7 @@ function AuthScreen({ mode, onModeChange, onClose, onSignIn, onRegister, onSendO
         setOtpStep(true)
         setTimeLeft(result?.data?.expiresInSeconds || 300)
         setResendCooldown(30)
-        setInfoMessage(`We've sent a 6-digit verification code to ${email.trim()}.`)
-        if (result?.data?.debugOtp) {
-          setDebugOtpHint(result.data.debugOtp)
-        }
+        setInfoMessage(`We've sent a 6-digit verification code to ${email.trim()}. Please check your email inbox.`)
       }
     } catch (err) {
       setError('Unable to send verification code. Please check your network.')
@@ -127,10 +122,7 @@ function AuthScreen({ mode, onModeChange, onClose, onSignIn, onRegister, onSendO
       } else {
         setTimeLeft(300)
         setResendCooldown(45)
-        setInfoMessage('A fresh verification code has been dispatched to your email.')
-        if (result?.data?.debugOtp) {
-          setDebugOtpHint(result.data.debugOtp)
-        }
+        setInfoMessage('A fresh verification code has been dispatched to your email. Please check your inbox.')
       }
     } catch (err) {
       setError('Could not resend code. Please try again.')
@@ -258,12 +250,6 @@ function AuthScreen({ mode, onModeChange, onClose, onSignIn, onRegister, onSendO
             {infoMessage ? (
               <div className="rounded-lg bg-sky-50 p-2.5 text-xs text-sky-800 border border-sky-100">
                 {infoMessage}
-              </div>
-            ) : null}
-
-            {debugOtpHint ? (
-              <div className="rounded-lg bg-amber-50 p-2 text-xs text-amber-800 border border-amber-200 text-center">
-                💡 <span className="font-semibold">Demo Hint:</span> Your verification code is <code className="font-bold underline">{debugOtpHint}</code>
               </div>
             ) : null}
 
