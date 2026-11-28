@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 spring:
   application:
@@ -41,10 +41,10 @@ eureka:
     prefer-ip-address: true
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
 
 jwt:
-  secret: archivaliaSuperSecretKeyForJwtSigningMustBeAtLeast256BitsLong2026
+  secret: ${JWT_SECRET:archivaliaSuperSecretKeyForJwtSigningMustBeAtLeast256BitsLong2026}
 
 management:
   endpoints:

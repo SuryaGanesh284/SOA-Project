@@ -13,6 +13,7 @@
 [![E2E Verification](https://img.shields.io/badge/E2E%20Tests-10%2F10%20PASSED-success.svg)](verify-e2e.js)
 [![Team Attribution](https://img.shields.io/badge/Team%20Roles-Documented-purple.svg)](TEAM_ROLES.md)
 [![Viva Master Guide](https://img.shields.io/badge/Viva%20Guide-25%20Q%26As-gold.svg)](HACKATHON_VIVA_GUIDE.md)
+[![Deploy to Render](https://img.shields.io/badge/Deploy%20to-Render%20Blueprint-46E3B7.svg)](render.yaml)
 
 Archivalia is an enterprise-grade, cloud-native Academic E-Library and Circulation Management Platform designed under the **PS038 Service-Oriented Architecture (SOA)** specification. The system is architected as an event-driven, decoupled microservices ecosystem featuring Netflix Eureka service discovery, Spring Cloud API Gateway, JWT security, Razorpay sandbox payment processing, automated overdue calculations, real-time physical copy allocation, and comprehensive Cloud Infrastructure-as-Code (Terraform & Kubernetes).
 
@@ -219,3 +220,4 @@ This project satisfies all requirements specified in the **PS038 Enterprise Acad
 
 - 📋 **[TEAM_ROLES.md](TEAM_ROLES.md)**: Individual responsibility matrix, module ownership, and Git contribution log for **Review 1.5**.
 - 🏆 **[HACKATHON_VIVA_GUIDE.md](HACKATHON_VIVA_GUIDE.md)**: 5-Minute winning pitch script, live demonstration click sequence, and Top 25 architectural viva Q&As for **Review 3.5**.
+- 🚀 **[RENDER_DEPLOYMENT_GUIDE.md](RENDER_DEPLOYMENT_GUIDE.md)**: 1-Click cloud deployment guide and live URL instructions via Render Blueprints (`render.yaml`) for **Review 3.4 & 3.5**.
