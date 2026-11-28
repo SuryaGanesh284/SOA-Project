@@ -158,7 +158,7 @@ class AuthServiceTest {
         assertThat(response).isNotNull();
         assertThat(response.isSuccess()).isTrue();
         assertThat(response.getEmail()).isEqualTo("ravi@archivalia.test");
-        assertThat(response.getDebugOtp()).hasSize(6);
+        assertThat(response.getDebugOtp()).isNull(); // Real email sent; code is delivered to inbox!
 
         verify(otpVerificationRepository).save(any(OtpVerification.class));
         verify(emailService).sendOtpEmail(eq("ravi@archivalia.test"), eq("Ravi Varma"), anyString());

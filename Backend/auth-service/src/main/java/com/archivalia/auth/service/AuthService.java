@@ -130,7 +130,9 @@ public class AuthService {
                 ? "A 6-digit verification code has been dispatched to " + email
                 : "Verification code generated for " + email;
 
-        return new OtpResponse(true, msg, email, 300, otp);
+        // In live mode (sent=true), user checks their inbox. In demo mode (sent=false), provide debug hint.
+        String debugCode = sent ? null : otp;
+        return new OtpResponse(true, msg, email, 300, debugCode);
     }
 
     @Transactional
@@ -220,7 +222,8 @@ public class AuthService {
                 ? "A fresh 6-digit verification code has been sent to " + email
                 : "A fresh verification code has been generated for " + email;
 
-        return new OtpResponse(true, msg, email, 300, newOtp);
+        String debugCode = sent ? null : newOtp;
+        return new OtpResponse(true, msg, email, 300, debugCode);
     }
 
     @Transactional(readOnly = true)
