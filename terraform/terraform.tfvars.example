@@ -1,0 +1,22 @@
+# ============================================================
+# Archivalia Enterprise E-Library - Sample Terraform Variables
+# ============================================================
+# Copy this file to `terraform.tfvars` and customize with your credentials:
+#   cp terraform.tfvars.example terraform.tfvars
+
+aws_region           = "ap-south-1"
+environment          = "production"
+project_name         = "archivalia-elibrary"
+
+# Database Configuration
+db_name              = "elibrary_auth"
+db_username          = "archivalia_admin"
+db_password          = "ChangeMeToSecurePassword2026!"
+db_instance_class    = "db.t3.micro"
+
+# Container Registry & Version Tag
+ecr_repository_url   = "123456789012.dkr.ecr.ap-south-1.amazonaws.com"
+container_image_tag  = "latest"
+
+# Security Secrets
+jwt_secret           = "404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970"
