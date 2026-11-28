@@ -1,5 +1,3 @@
-import { notificationApi } from '../services/api.js'
-
 const NOTIFICATIONS_KEY = 'archivalia-notifications'
 
 const starter = [
@@ -18,34 +16,16 @@ export function saveNotifications(notes) {
   return notes
 }
 
-export async function fetchNotificationsFromBackend(user) {
-  try {
-    const res = await notificationApi.getMyNotifications(user?.userId || 'USR-101')
-    if (res.data && Array.isArray(res.data) && res.data.length > 0) {
-      return saveNotifications(res.data)
-    }
-  } catch {
-    // Fallback to local
-  }
+export async function fetchNotificationsFromBackend() {
   return loadNotifications()
 }
 
 export async function markNotificationReadAsync(notes, id) {
-  try {
-    await notificationApi.markAsRead(id)
-  } catch {
-    // Ignore and update locally
-  }
   const next = notes.map((n) => ((n.id === id || n.notificationCode === id) ? { ...n, read: true } : n))
   return saveNotifications(next)
 }
 
-export async function markAllNotificationsReadAsync(notes, user) {
-  try {
-    await notificationApi.markAllAsRead(user?.userId || 'USR-101')
-  } catch {
-    // Ignore and update locally
-  }
+export async function markAllNotificationsReadAsync(notes) {
   const next = notes.map((n) => ({ ...n, read: true }))
   return saveNotifications(next)
 }

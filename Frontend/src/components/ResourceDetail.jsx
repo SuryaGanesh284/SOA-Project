@@ -1,7 +1,7 @@
 import { formatOf } from '../data/catalog.js'
 import { copyStatus } from '../data/loans.js'
 
-function ResourceDetail({ book, loans, onBack, onBorrow, onOpenStudyPack }) {
+function ResourceDetail({ book, loans, onBack, onBorrow }) {
   const copies = book.copies.map((copy) => ({ ...copy, status: copyStatus(copy, loans) }))
   const available = copies.filter((copy) => copy.status === 'AVAILABLE').length
 
@@ -35,13 +35,6 @@ function ResourceDetail({ book, loans, onBack, onBorrow, onOpenStudyPack }) {
               className="h-10 rounded-xl bg-navy px-4 text-sm font-medium text-white shadow-xs transition hover:bg-slate-800 disabled:opacity-40"
             >
               {available === 0 ? 'No copies available' : 'Borrow'}
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenStudyPack && onOpenStudyPack(book)}
-              className="h-10 rounded-xl border border-purple-200 bg-purple-50 px-4 text-sm font-medium text-purple-700 shadow-xs transition hover:bg-purple-100 flex items-center gap-1.5"
-            >
-              <span>📚 AI Study Pack & Quiz</span>
             </button>
           </div>
         </div>

@@ -20,9 +20,6 @@
         <module>book-service</module>
         <module>borrow-service</module>
         <module>fine-service</module>
-        <module>notification-service</module>
-        <module>recommendation-service</module>
-        <module>discovery-service</module>
     </modules>
 
     <properties>
@@ -77,6 +74,15 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
+
+    <dependencies>
+        <!-- Global Test Dependencies: JUnit 5, AssertJ, Mockito, Spring Boot Test -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
 
     <build>
         <pluginManagement>

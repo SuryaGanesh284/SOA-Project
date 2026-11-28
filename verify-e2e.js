@@ -176,93 +176,25 @@ async function runSuite() {
     logFail('Test 9: Fines Management & Payment Gateway', e.message);
   }
 
-  // Test 10: Notification Alerts
-  totalTests++;
-  try {
-    const res = await request('/notifications/me?userId=USR-101');
-    if (res.ok && Array.isArray(res.data)) {
-      logPass('Test 10: Notification Service & Activity Feed', `${res.data.length} alerts loaded`);
-    } else {
-      throw new Error('Notifications endpoint failed');
-    }
-  } catch (e) {
-    logFail('Test 10: Notification Service & Activity Feed', e.message);
-  }
-
-  // Test 11: Content/Affinity AI Recommendation Engine
-  totalTests++;
-  try {
-    const res = await request('/recommendations/me?userId=USR-101');
-    if (res.ok && Array.isArray(res.data) && res.data.length > 0) {
-      logPass('Test 11: AI Content/Affinity Recommendation Engine', `${res.data.length} personalized suggestions generated`);
-    } else {
-      throw new Error('Recommendations endpoint returned empty');
-    }
-  } catch (e) {
-    logFail('Test 11: AI Content/Affinity Recommendation Engine', e.message);
-  }
-
-  // Test 12: Resource Discovery & JSoup Web Scraper
-  totalTests++;
-  try {
-    const res = await request('/discovery/scrape-url', {
-      method: 'POST',
-      body: JSON.stringify({ url: 'https://en.wikipedia.org/wiki/Service-oriented_architecture' })
-    });
-    if (res.ok && res.data.title) {
-      logPass('Test 12: Resource Discovery & JSoup Web Scraper', `Scraped: "${res.data.title}"`);
-    } else {
-      throw new Error('Scraper failed to extract metadata');
-    }
-  } catch (e) {
-    logFail('Test 12: Resource Discovery & JSoup Web Scraper', e.message);
-  }
-
-  // Test 13: Admin Dashboard Ecosystem Health & KPIs
+  // Test 10: Admin Dashboard Ecosystem Health & KPIs
   totalTests++;
   try {
     const res = await request('/admin/dashboard');
     if (res.ok && res.data.servicesStatus) {
       const upCount = Object.values(res.data.servicesStatus).filter(s => s === 'UP').length;
       const totalServices = Object.keys(res.data.servicesStatus).length;
-      logPass('Test 13: Admin Dashboard KPI Aggregation & Health', `${upCount}/${totalServices} microservices UP`);
+      logPass('Test 10: Admin Dashboard KPI Aggregation & Health', `${upCount}/${totalServices} core microservices UP`);
     } else {
       throw new Error('Dashboard endpoint failed');
     }
   } catch (e) {
-    logFail('Test 13: Admin Dashboard KPI Aggregation & Health', e.message);
-  }
-
-  // Test 14: AI Intelligence Suite Gateway Health & Gemini Connectivity
-  totalTests++;
-  try {
-    const res = await request('/ai/health');
-    if (res.ok && res.data.status === 'UP' && res.data.apiKeyConfigured) {
-      logPass('Test 14: Archivalia AI Intelligence Services Health', `Model: ${res.data.configuredModel}, Port 8088 UP`);
-    } else {
-      throw new Error('AI health check failed or API key not configured');
-    }
-  } catch (e) {
-    logFail('Test 14: Archivalia AI Intelligence Services Health', e.message);
-  }
-
-  // Test 15: AI Predictive Restock & Circulation Forecaster
-  totalTests++;
-  try {
-    const res = await request('/ai/predictive-demand');
-    if (res.ok && res.data.overallCirculationHealth && Array.isArray(res.data.items) && res.data.items.length > 0) {
-      logPass('Test 15: AI Predictive Circulation & Restock Forecaster', `Health: "${res.data.overallCirculationHealth}", ${res.data.items.length} titles analyzed`);
-    } else {
-      throw new Error('Predictive demand report failed or returned empty items');
-    }
-  } catch (e) {
-    logFail('Test 15: AI Predictive Circulation & Restock Forecaster', e.message);
+    logFail('Test 10: Admin Dashboard KPI Aggregation & Health', e.message);
   }
 
   console.log('\n======================================================================');
   if (passedTests === totalTests) {
     console.log(`\x1b[32mSUCCESS: All ${passedTests}/${totalTests} E2E Test Cases PASSED!\x1b[0m`);
-    console.log('Microservices Ecosystem is 100% verified and operational.');
+    console.log('Core Microservices Ecosystem is 100% verified and operational.');
   } else {
     console.log(`\x1b[33mCOMPLETED: ${passedTests}/${totalTests} tests passed.\x1b[0m`);
   }
