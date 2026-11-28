@@ -76,6 +76,12 @@
     </dependencyManagement>
 
     <dependencies>
+        <!-- Global Jakarta Bean Validation (Review 1.2 & 2.1) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
         <!-- Global Test Dependencies: JUnit 5, AssertJ, Mockito, Spring Boot Test -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

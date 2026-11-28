@@ -10,7 +10,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/users")
@@ -23,25 +22,17 @@ public class UserController {
     }
 
     @GetMapping("/me")
-    public ResponseEntity<?> getCurrentUser(@AuthenticationPrincipal String email) {
-        try {
-            UserProfileDto profile = authService.getCurrentUser(email);
-            return ResponseEntity.ok(profile);
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        }
+    public ResponseEntity<UserProfileDto> getCurrentUser(@AuthenticationPrincipal String email) {
+        UserProfileDto profile = authService.getCurrentUser(email);
+        return ResponseEntity.ok(profile);
     }
 
     @PutMapping("/me")
-    public ResponseEntity<?> updateProfile(
+    public ResponseEntity<UserProfileDto> updateProfile(
             @AuthenticationPrincipal String email,
             @Valid @RequestBody UpdateProfileRequest request) {
-        try {
-            UserProfileDto updated = authService.updateProfile(email, request);
-            return ResponseEntity.ok(updated);
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        }
+        UserProfileDto updated = authService.updateProfile(email, request);
+        return ResponseEntity.ok(updated);
     }
 
     @GetMapping

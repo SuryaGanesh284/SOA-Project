@@ -3,6 +3,7 @@ package com.archivalia.auth.controller;
 import com.archivalia.auth.dto.AuthResponse;
 import com.archivalia.auth.dto.LoginRequest;
 import com.archivalia.auth.dto.RegisterRequest;
+import com.archivalia.auth.exception.GlobalExceptionHandler;
 import com.archivalia.auth.service.AuthService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -36,7 +37,9 @@ class AuthControllerTest {
 
     @BeforeEach
     void setUp() {
-        mockMvc = MockMvcBuilders.standaloneSetup(authController).build();
+        mockMvc = MockMvcBuilders.standaloneSetup(authController)
+                .setControllerAdvice(new GlobalExceptionHandler())
+                .build();
         objectMapper = new ObjectMapper();
     }
 
@@ -63,13 +66,26 @@ class AuthControllerTest {
     void testLogin_InvalidCredentials_ReturnsBadRequest() throws Exception {
         LoginRequest request = new LoginRequest("user@archivalia.test", "badpassword");
 
-        when(authService.login(any(LoginRequest.class))).thenThrow(new RuntimeException("Email or password is incorrect."));
+        when(authService.login(any(LoginRequest.class))).thenThrow(new IllegalArgumentException("Email or password is incorrect."));
 
         mockMvc.perform(post("/api/v1/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error").value("Email or password is incorrect."));
+    }
+
+    @Test
+    @DisplayName("POST /api/v1/auth/login should return 400 Bad Request with validation errors on blank email")
+    void testLogin_ValidationFailure_ReturnsValidationErrors() throws Exception {
+        LoginRequest invalidRequest = new LoginRequest("", "secret123");
+
+        mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(invalidRequest)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.validationErrors.email").exists());
     }
 
     @Test
