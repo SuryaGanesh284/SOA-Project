@@ -18,7 +18,8 @@ public class CorsConfig {
         corsConfig.setAllowedOriginPatterns(Arrays.asList(
             "http://localhost:*",
             "http://127.0.0.1:*",
-            "https://*.onrender.com"
+            "https://*.onrender.com",
+            "https://*.loca.lt"
         ));
         corsConfig.setMaxAge(3600L);
         corsConfig.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "HEAD", "PATCH"));
