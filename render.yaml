@@ -11,6 +11,7 @@ services:
   - type: web
     name: archivalia-frontend
     runtime: static
+    plan: free
     buildCommand: cd Frontend && npm install && npm run build
     staticPublishPath: Frontend/dist
     routes:
@@ -22,18 +23,23 @@ services:
         value: https://archivalia-api-gateway.onrender.com/api/v1
 
   # ----------------------------------------------------------------------------
-  # 2. Service Discovery Tier: Netflix Eureka Server (Private Service)
+  # 2. Service Discovery Tier: Netflix Eureka Server (Web Service)
   # ----------------------------------------------------------------------------
-  - type: pservice
+  - type: web
     name: archivalia-eureka
     runtime: docker
+    plan: free
     dockerContext: .
     dockerfilePath: docker/eureka.Dockerfile
     envVars:
       - key: PORT
-        value: 8761
+        value: 10000
       - key: SERVER_PORT
-        value: 8761
+        value: 10000
+      - key: EUREKA_CLIENT_REGISTER_WITH_EUREKA
+        value: "false"
+      - key: EUREKA_CLIENT_FETCH_REGISTRY
+        value: "false"
       - key: JAVA_TOOL_OPTIONS
         value: "-XX:+UseSerialGC -Xss256k -XX:MaxRAMPercentage=75.0 -Xmx256m"
 
@@ -43,88 +49,95 @@ services:
   - type: web
     name: archivalia-api-gateway
     runtime: docker
+    plan: free
     dockerContext: .
     dockerfilePath: docker/gateway.Dockerfile
     envVars:
       - key: PORT
         value: 10000
+      - key: SERVER_PORT
+        value: 10000
       - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
-        value: http://archivalia-eureka:8761/eureka/
+        value: https://archivalia-eureka.onrender.com/eureka/
       - key: JAVA_TOOL_OPTIONS
         value: "-XX:+UseSerialGC -Xss256k -XX:MaxRAMPercentage=75.0 -Xmx256m"
       - key: JWT_SECRET
         value: archivaliaSuperSecretKeyForJwtSigningMustBeAtLeast256BitsLong2026
 
   # ----------------------------------------------------------------------------
-  # 4. Identity & Auth Tier: Auth Service (Private Service)
+  # 4. Identity & Auth Tier: Auth Service (Web Service)
   # ----------------------------------------------------------------------------
-  - type: pservice
+  - type: web
     name: archivalia-auth-service
     runtime: docker
+    plan: free
     dockerContext: .
     dockerfilePath: docker/auth.Dockerfile
     envVars:
       - key: PORT
-        value: 8081
+        value: 10000
       - key: SERVER_PORT
-        value: 8081
+        value: 10000
       - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
-        value: http://archivalia-eureka:8761/eureka/
+        value: https://archivalia-eureka.onrender.com/eureka/
       - key: JAVA_TOOL_OPTIONS
         value: "-XX:+UseSerialGC -Xss256k -XX:MaxRAMPercentage=75.0 -Xmx256m"
       - key: JWT_SECRET
         value: archivaliaSuperSecretKeyForJwtSigningMustBeAtLeast256BitsLong2026
 
   # ----------------------------------------------------------------------------
-  # 5. Catalog & Inventory Tier: Book Service (Private Service)
+  # 5. Catalog & Inventory Tier: Book Service (Web Service)
   # ----------------------------------------------------------------------------
-  - type: pservice
+  - type: web
     name: archivalia-book-service
     runtime: docker
+    plan: free
     dockerContext: .
     dockerfilePath: docker/book.Dockerfile
     envVars:
       - key: PORT
-        value: 8082
+        value: 10000
       - key: SERVER_PORT
-        value: 8082
+        value: 10000
       - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
-        value: http://archivalia-eureka:8761/eureka/
+        value: https://archivalia-eureka.onrender.com/eureka/
       - key: JAVA_TOOL_OPTIONS
         value: "-XX:+UseSerialGC -Xss256k -XX:MaxRAMPercentage=75.0 -Xmx256m"
 
   # ----------------------------------------------------------------------------
-  # 6. Circulation & Loan Tier: Borrow Service (Private Service)
+  # 6. Circulation & Loan Tier: Borrow Service (Web Service)
   # ----------------------------------------------------------------------------
-  - type: pservice
+  - type: web
     name: archivalia-borrow-service
     runtime: docker
+    plan: free
     dockerContext: .
     dockerfilePath: docker/borrow.Dockerfile
     envVars:
       - key: PORT
-        value: 8083
+        value: 10000
       - key: SERVER_PORT
-        value: 8083
+        value: 10000
       - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
-        value: http://archivalia-eureka:8761/eureka/
+        value: https://archivalia-eureka.onrender.com/eureka/
       - key: JAVA_TOOL_OPTIONS
         value: "-XX:+UseSerialGC -Xss256k -XX:MaxRAMPercentage=75.0 -Xmx256m"
 
   # ----------------------------------------------------------------------------
-  # 7. Financial & Settlement Tier: Fine Service (Private Service)
+  # 7. Financial & Settlement Tier: Fine Service (Web Service)
   # ----------------------------------------------------------------------------
-  - type: pservice
+  - type: web
     name: archivalia-fine-service
     runtime: docker
+    plan: free
     dockerContext: .
     dockerfilePath: docker/fine.Dockerfile
     envVars:
       - key: PORT
-        value: 8084
+        value: 10000
       - key: SERVER_PORT
-        value: 8084
+        value: 10000
       - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
-        value: http://archivalia-eureka:8761/eureka/
+        value: https://archivalia-eureka.onrender.com/eureka/
       - key: JAVA_TOOL_OPTIONS
         value: "-XX:+UseSerialGC -Xss256k -XX:MaxRAMPercentage=75.0 -Xmx256m"
