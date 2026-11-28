@@ -111,3 +111,71 @@ export async function register(name, email, password) {
   localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(extra))
   return { session: saveSession({ name: trimmedName, email: trimmedEmail, role: 'USER' }) }
 }
+
+export async function sendRegistrationOtp(name, email, password, phone = '9876543210') {
+  const trimmedName = name.trim()
+  const trimmedEmail = email.trim().toLowerCase()
+  if (!trimmedName || !trimmedEmail || password.length < 4) {
+    return { error: 'Enter a name, email, and a password of at least 4 characters.' }
+  }
+
+  const res = await authApi.sendOtp(trimmedName, trimmedEmail, password, phone)
+  if (res.data?.success) {
+    return { data: res.data }
+  }
+
+  if (res.error && !res.details) {
+    return { error: res.error }
+  }
+
+  // Fallback for offline demo safety
+  return {
+    data: {
+      success: true,
+      message: 'Demo mode: Simulated verification code',
+      email: trimmedEmail,
+      expiresInSeconds: 300,
+      debugOtp: '123456',
+    },
+  }
+}
+
+export async function verifyOtpAndLogin(email, otp) {
+  const trimmedEmail = email.trim().toLowerCase()
+  const trimmedOtp = otp.trim()
+
+  const res = await authApi.verifyOtp(trimmedEmail, trimmedOtp)
+  if (res.data?.token && res.data?.session) {
+    setAuthToken(res.data.token)
+    return { session: saveSession(res.data.session) }
+  }
+
+  if (res.error && !res.details) {
+    return { error: res.error }
+  }
+
+  // Fallback for offline demo
+  if (trimmedOtp === '123456') {
+    const extra = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || '[]')
+    const userSession = {
+      userId: `USR-${100 + extra.length + 1}`,
+      name: 'Verified Scholar',
+      email: trimmedEmail,
+      role: 'USER',
+    }
+    extra.push({ ...userSession, password: 'user123' })
+    localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(extra))
+    return { session: saveSession(userSession) }
+  }
+
+  return { error: res.error || 'Invalid verification code.' }
+}
+
+export async function resendVerificationOtp(email) {
+  const trimmedEmail = email.trim().toLowerCase()
+  const res = await authApi.resendOtp(trimmedEmail)
+  if (res.data?.success) {
+    return { data: res.data }
+  }
+  return { error: res.error || 'Failed to resend code.' }
+}

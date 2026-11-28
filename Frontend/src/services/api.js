@@ -64,6 +64,27 @@ export const authApi = {
     })
   },
 
+  sendOtp: async (name, email, password, phone = '9876543210') => {
+    return apiRequest('/auth/send-otp', {
+      method: 'POST',
+      body: JSON.stringify({ name, email, password, phone }),
+    })
+  },
+
+  verifyOtp: async (email, otp) => {
+    return apiRequest('/auth/verify-otp', {
+      method: 'POST',
+      body: JSON.stringify({ email, otp }),
+    })
+  },
+
+  resendOtp: async (email) => {
+    return apiRequest('/auth/resend-otp', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    })
+  },
+
   getCurrentUser: async () => {
     return apiRequest('/users/me', {
       method: 'GET',
