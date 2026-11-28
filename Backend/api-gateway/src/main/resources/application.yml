@@ -43,6 +43,9 @@ eureka:
     service-url:
       defaultZone: http://localhost:8761/eureka/
 
+jwt:
+  secret: archivaliaSuperSecretKeyForJwtSigningMustBeAtLeast256BitsLong2026
+
 management:
   endpoints:
     web:

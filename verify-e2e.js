@@ -179,7 +179,9 @@ async function runSuite() {
   // Test 10: Admin Dashboard Ecosystem Health & KPIs
   totalTests++;
   try {
-    const res = await request('/admin/dashboard');
+    const res = await request('/admin/dashboard', {
+      headers: { Authorization: `Bearer ${adminToken}` }
+    });
     if (res.ok && res.data.servicesStatus) {
       const upCount = Object.values(res.data.servicesStatus).filter(s => s === 'UP').length;
       const totalServices = Object.keys(res.data.servicesStatus).length;
