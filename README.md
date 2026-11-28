@@ -9,8 +9,10 @@
 [![Terraform](https://img.shields.io/badge/IaC-Terraform%20AWS-7B42BC.svg)](terraform/)
 [![Kubernetes](https://img.shields.io/badge/K8s-Manifests-326CE5.svg)](k8s/)
 [![Docker Compose](https://img.shields.io/badge/Docker-Compose%20v2-2496ed.svg)](docker-compose.yml)
-[![JUnit 5 & AssertJ](https://img.shields.io/badge/JUnit%205-20%2F20%20Tests%20PASSED-success.svg)](Backend/)
+[![JUnit 5 & AssertJ](https://img.shields.io/badge/JUnit%205-33%2F33%20Tests%20PASSED-success.svg)](Backend/)
 [![E2E Verification](https://img.shields.io/badge/E2E%20Tests-10%2F10%20PASSED-success.svg)](verify-e2e.js)
+[![Team Attribution](https://img.shields.io/badge/Team%20Roles-Documented-purple.svg)](TEAM_ROLES.md)
+[![Viva Master Guide](https://img.shields.io/badge/Viva%20Guide-25%20Q%26As-gold.svg)](HACKATHON_VIVA_GUIDE.md)
 
 Archivalia is an enterprise-grade, cloud-native Academic E-Library and Circulation Management Platform designed under the **PS038 Service-Oriented Architecture (SOA)** specification. The system is architected as an event-driven, decoupled microservices ecosystem featuring Netflix Eureka service discovery, Spring Cloud API Gateway, JWT security, Razorpay sandbox payment processing, automated overdue calculations, real-time physical copy allocation, and comprehensive Cloud Infrastructure-as-Code (Terraform & Kubernetes).
 
@@ -207,4 +209,13 @@ This project satisfies all requirements specified in the **PS038 Enterprise Acad
 - [x] **Infrastructure as Code (IaC)**: Production-grade Terraform AWS deployment (VPC, ALB, ECS Fargate, RDS MySQL) and Kubernetes declarative manifests (`k8s/`).
 - [x] **Dual Persistence Layer**: Dual-profile architecture supporting zero-configuration in-memory H2 and production MySQL 8.0.
 - [x] **Containerization**: Standard Dockerfiles for all microservices and unified Docker Compose orchestration.
-- [x] **Automated Quality Assurance**: 20/20 JUnit 5 + AssertJ passing tests and 100% passing automated E2E test suite (`verify-e2e.js`).
+- [x] **Automated Quality Assurance**: 33/33 JUnit 5 + AssertJ passing tests and 100% passing automated E2E test suite (`verify-e2e.js`).
+- [x] **Perimeter Ingress Security**: Reactive API Gateway JWT filter with edge signature verification and RBAC guards.
+- [x] **Input Validation & Error Handling**: Jakarta Bean Validation and `@RestControllerAdvice` standardized JSON envelopes.
+
+---
+
+## 10. Hackathon Evaluation & Presentation Defense
+
+- 📋 **[TEAM_ROLES.md](TEAM_ROLES.md)**: Individual responsibility matrix, module ownership, and Git contribution log for **Review 1.5**.
+- 🏆 **[HACKATHON_VIVA_GUIDE.md](HACKATHON_VIVA_GUIDE.md)**: 5-Minute winning pitch script, live demonstration click sequence, and Top 25 architectural viva Q&As for **Review 3.5**.
