@@ -1,6 +1,8 @@
 package com.archivalia.auth.controller;
 
-import com.archivalia.auth.dto.*;
+import com.archivalia.auth.dto.AuthResponse;
+import com.archivalia.auth.dto.LoginRequest;
+import com.archivalia.auth.dto.RegisterRequest;
 import com.archivalia.auth.exception.GlobalExceptionHandler;
 import com.archivalia.auth.service.AuthService;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -101,39 +103,5 @@ class AuthControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.token").value("jwt.new.token"))
                 .andExpect(jsonPath("$.session.name").value("Alice Scholar"));
-    }
-
-    @Test
-    @DisplayName("POST /api/v1/auth/send-otp should return 200 OK with OtpResponse")
-    void testSendOtp_ReturnsOk() throws Exception {
-        SendOtpRequest request = new SendOtpRequest("Ravi Varma", "ravi@archivalia.test", "pass123", "9876543210");
-        OtpResponse response = new OtpResponse(true, "OTP dispatched", "ravi@archivalia.test", 300, "123456");
-
-        when(authService.sendRegistrationOtp(any(SendOtpRequest.class))).thenReturn(response);
-
-        mockMvc.perform(post("/api/v1/auth/send-otp")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.success").value(true))
-                .andExpect(jsonPath("$.email").value("ravi@archivalia.test"))
-                .andExpect(jsonPath("$.debugOtp").value("123456"));
-    }
-
-    @Test
-    @DisplayName("POST /api/v1/auth/verify-otp should return 200 OK with AuthResponse on valid code")
-    void testVerifyOtp_ReturnsOk() throws Exception {
-        VerifyOtpRequest request = new VerifyOtpRequest("ravi@archivalia.test", "123456");
-        AuthResponse.UserSession session = new AuthResponse.UserSession("USR-105", "Ravi Varma", "ravi@archivalia.test", "USER", "9876543210");
-        AuthResponse response = new AuthResponse("jwt.verified.token", session);
-
-        when(authService.verifyRegistrationOtp(any(VerifyOtpRequest.class))).thenReturn(response);
-
-        mockMvc.perform(post("/api/v1/auth/verify-otp")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.token").value("jwt.verified.token"))
-                .andExpect(jsonPath("$.session.email").value("ravi@archivalia.test"));
     }
 }

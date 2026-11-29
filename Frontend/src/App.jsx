@@ -26,7 +26,7 @@ import { createFineAsync, fetchFinesFromBackend, loadFines, payFineAsync, waiveF
 import { fetchRequirementsFromBackend, fulfillRequirementAsync, loadRequirements } from './data/requirements.js'
 import { borrowTitleAsync, fetchLoansFromBackend, loadLoans, returnLoanAsync } from './data/loans.js'
 import { fetchNotificationsFromBackend, loadNotifications, markAllNotificationsReadAsync, markNotificationReadAsync } from './data/notifications.js'
-import { clearSession, loadSession, register, saveSession, signIn, sendRegistrationOtp, verifyOtpAndLogin, resendVerificationOtp } from './data/session.js'
+import { clearSession, loadSession, register, saveSession, signIn } from './data/session.js'
 import { authApi } from './services/api.js'
 
 const adminOnlySections = ['dashboard', 'users', 'catalog', 'copies', 'borrows', 'requirements']
@@ -125,9 +125,6 @@ function App() {
         onClose={() => setAuthMode(null)}
         onSignIn={async (email, password) => enter(await signIn(email, password))}
         onRegister={async (name, email, password) => enter(await register(name, email, password))}
-        onSendOtp={async (name, email, password, phone) => sendRegistrationOtp(name, email, password, phone)}
-        onVerifyOtp={async (email, otp) => enter(await verifyOtpAndLogin(email, otp))}
-        onResendOtp={async (email) => resendVerificationOtp(email)}
       />
     )
   }
